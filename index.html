@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PinBoost 🚀 - Free Pinterest SEO + Resizer Tool</title>
+<meta name="description" content="Resize images to 1000x1500 for Pinterest. Generate SEO titles, descriptions, alt text, keywords free. No signup.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.box {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+h1 {
+  font-size: 28px;
+  color: #E60023;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+p {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+label {
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  text-align: left;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: 'Poppins';
+  box-sizing: border-box;
+}
+input:focus {
+  border-color: #667eea;
+  outline: none;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  background: #E60023;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+  font-family: 'Poppins';
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(230,0,35,0.4);
+}
+canvas {
+  max-width: 100%;
+  border: 2px dashed #ddd;
+  margin: 15px 0;
+  border-radius: 12px;
+}
+.result {
+  background: #f8f9ff;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+  text-align: left;
+  border-left: 4px solid #E60023;
+}
+.copy {
+  background: #28a745!important;
+  margin-top: 15px;
+}
+.copy:hover {
+  background: #218838!important;
+}
+.count {
+  font-size: 13px;
+  color: #888;
+  text-align: right;
+  margin-top: 5px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>📌 PinBoost 🚀</h1>
+  <p>Resize to 1000x1500 + Generate Pinterest SEO - Free Forever</p>
+
+  <label>1. Upload Image</label>
+  <input type="file" id="img" accept="image/*" onchange="resize()">
+  <canvas id="c"></canvas>
+  <button onclick="download()">Download 1000x1500 PNG</button>
+
+  <label>2. Enter Pin Topic</label>
+  <input type="text" id="topic" placeholder="e.g. bedroom ideas, recipes, dresses" maxlength="100">
+  <button onclick="seo()">Generate SEO Content</button>
+  <p class="count" id="count">0/100</p>
+
+  <div id="out"></div>
+</div>
+
+<script>
+function resize() {
+  let file = document.getElementById('img').files[0];
+  if(!file) return;
+  let canvas = document.getElementById('c');
+  let ctx = canvas.getContext('2d');
+  let reader = new FileReader();
+  reader.onload = e => {
+    let img = new Image();
+    img.onload = () => {
+      canvas.width = 1000;
+      canvas.height = 1500;
+      ctx.drawImage(img, 0, 0, 1000, 1500);
+    }
+    img.src = e.target.result;
+  }
+  reader.readAsDataURL(file);
+}
+
+function download() {
+  let c = document.getElementById('c');
+  if(c.width == 0) return alert('Upload image first!');
+  let link = document.createElement('a');
+  link.download = 'pin-1000x1500.png';
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function seo() {
+  let t = document.getElementById('topic').value.trim();
+  if(!t) return alert('Enter topic first!');
+
+  let titles = [
+    `10 Amazing ${t} Ideas for 2026`,
+    `Ultimate ${t} Guide You Need Now`,
+    `${t} Tips That Actually Work`,
+    `Best ${t} Hacks for Beginners`,
+    `Transform with These ${t} Ideas`
+  ];
+
+  let desc = `Save this ${t} pin! Get best ${t} ideas, tips & inspiration for 2026. Perfect for your next project. More ${t} ideas on Pinterest. #${t.replace(/\s/g,'')} #PinterestInspo`;
+
+  let alt = `${t} inspiration with creative ideas and modern designs for 2026`;
+  let keys = `${t}, ${t} ideas, ${t} tips, DIY ${t}, best ${t}, ${t} 2026`;
+
+  document.getElementById('out').innerHTML = `
+    <div class="result">
+      <b>📌 Title:</b><br>${titles[Math.floor(Math.random()*5)]}<br><br>
+      <b>📝 Description:</b><br>${desc}<br><br>
+      <b>🖼️ Alt Text:</b><br>${alt}<br><br>
+      <b>🏷️ Keywords:</b><br>${keys}<br>
+      <button class="copy" onclick="copy()">Copy All Text</button>
+    </div>
+  `;
+}
+
+function copy() {
+  navigator.clipboard.writeText(document.getElementById('out').innerText);
+  alert('Copied! ✅ Pinterest me paste karo');
+}
+
+document.getElementById('topic').oninput = function() {
+  document.getElementById('count').innerText = this.value.length + '/100';
+}
+</script>
+</body>
+</html>
